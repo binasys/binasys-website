@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+layout: null
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for page in collections.all %}
+  {%- if not page.data.noindex and not page.data.redirectTo %}
+  {%- set path = "/" if page.filePathStem == "/index" else page.filePathStem %}
+  <url>
+    <loc>{{ business.website }}{{ path }}</loc>
+  </url>
+  {%- endif %}
+{%- endfor %}
+</urlset>

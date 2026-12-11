@@ -1,23 +1,21 @@
 ---
-title: "Binasys | Business consulting, technology and marketing"
-description: "Binasys works with Malaysian SMEs on business strategy, AI and automation, and marketing strategy and execution."
+title: "Binasys | Business consulting, AI and marketing for Malaysian SMEs"
+description: "Binasys helps Malaysian SMEs cut manual work, make better decisions with their data and grow sales, through AI and automation, business consulting and marketing."
 pageId: "home"
 ---
 
 <section class="hero wrap" aria-labelledby="hero-title">
-  <p class="eyebrow">
-    <span class="blue-dot" aria-hidden="true"></span>Business strategy, technology and marketing.
-  </p>
+  <p class="eyebrow"><span class="blue-dot" aria-hidden="true"></span>{{ business.tagline }}</p>
   <h1 id="hero-title">
-    <span class="hero-line"><span>Business consulting for Malaysian SMEs.</span></span>
+    <span class="hero-line"><span>We fix the work that slows Malaysian SMEs down.</span></span>
   </h1>
   <p class="hero-intro">
-    Based in Kuala Lumpur, we work with business owners and their teams from the initial review
-    through to delivery.
+    Most consultants hand over a deck and leave. We look at your numbers, agree what to fix, and
+    build it with your team.
   </p>
   <div class="hero-actions">
-    <a class="primary" href="/contact">Contact us <span aria-hidden="true">↗</span></a
-    ><a href="/approach" class="text-link">Our approach <span aria-hidden="true">↗</span></a>
+    <a class="primary" href="/contact">Contact us <span aria-hidden="true">→</span></a
+    ><a href="/approach" class="text-link">Our approach <span aria-hidden="true">→</span></a>
   </div>
   <div class="hero-art">
     <div class="hero-scene" aria-hidden="true">
@@ -29,20 +27,20 @@ pageId: "home"
       <div class="paper paper-front">
         <div class="paper-inner">
           <div class="art-card-top"><span class="arrow-tile">↗</span></div>
-          <p>Project<br />delivery.</p>
+          <p>Built to run<br />every day.</p>
           <div class="art-card-bottom">
             <span class="small-circle">↗</span>
           </div>
         </div>
       </div>
       <div class="question-tag question-one">
-        <div class="tag-inner"><span></span>Business review</div>
+        <div class="tag-inner"><span></span>WhatsApp order</div>
       </div>
       <div class="question-tag question-two">
-        <div class="tag-inner"><span></span>Agreed scope</div>
+        <div class="tag-inner"><span></span>Stock &amp; margin check</div>
       </div>
       <div class="answer-tag">
-        <div class="tag-inner"><span class="check-circle">✓</span>Implementation</div>
+        <div class="tag-inner"><span class="check-circle">✓</span>Quote sent</div>
       </div>
     </div>
     <button
@@ -71,19 +69,27 @@ pageId: "home"
       ><span class="number">{{ loop.index | pad2 }}</span>
       <h3>{{ service.home.title | e }}</h3>
       <p>{{ service.home.text | e }}</p>
-      <span class="summary-link" aria-hidden="true"><span>↗</span></span></a
+      <span class="summary-link" aria-hidden="true"><span>→</span></span></a
     >
     {% endfor %}
   </div>
 </section>
 <section class="home-steps wrap" id="how-it-works" aria-labelledby="home-steps-title">
   <div class="section-top"><h2 id="home-steps-title">Our approach</h2></div>
+  <ol class="home-step-list">
+    {% for step in steps %}
+    <li>
+      <span class="number">{{ loop.index | pad2 }}</span>
+      <h3>{{ step.title | e }}</h3>
+      <p>{{ step.label | e }}</p>
+    </li>
+    {% endfor %}
+  </ol>
   <p class="steps-note">
-    We begin by reviewing your business needs. The written proposal sets out the work,
-    responsibilities, timing and cost before implementation begins.
+    Start with a free chat. We put scope and cost in writing before we build anything.
   </p>
   <a class="text-link section-link" href="/approach"
-    >How we work with clients <span aria-hidden="true">↗</span></a
+    >How we work with clients <span aria-hidden="true">→</span></a
   >
 </section>
 <section class="home-industries wrap" aria-labelledby="home-industries-title">
@@ -93,15 +99,36 @@ pageId: "home"
   <ul class="industry-links">
     {% for item in industries %}
     <li>
-      <a href="/industries#{{ item.id }}">{{ item.tab | e }} <span aria-hidden="true">↗</span></a>
+      <a href="/industries#{{ item.id }}">{{ item.tab | e }} <span aria-hidden="true">→</span></a>
     </li>
     {% endfor %}
   </ul>
   <p class="industry-other">
-    Explore industry applications and relevant project scopes on our
-    <a class="text-link" href="/industries">Industries page <span aria-hidden="true">↗</span></a
+    See sample setups for manufacturing, retail, F&amp;B, healthcare and professional firms on our
+    <a class="text-link" href="/industries">Industries page <span aria-hidden="true">→</span></a
     >.
   </p>
+</section>
+<section class="home-examples wrap" aria-labelledby="home-examples-title">
+  <div class="section-top">
+    <h2 id="home-examples-title">Example projects</h2>
+  </div>
+  <p class="steps-note">
+    Sample setups showing what we build. Every project is scoped to how your business runs.
+  </p>
+  <div class="summary-grid">
+    {% for ex in examples | selectattr("home") %}
+    <a class="summary-card" href="/industries#{{ ex.industry }}"
+      ><span class="number"
+        >{% for ind in industries %}{% if ind.id == ex.industry %}{{ ind.tab | e }}{% endif %}{%
+        endfor %}</span
+      >
+      <h3>{{ ex.title | e }}</h3>
+      <p>{{ ex.summary | e }}</p>
+      <span class="summary-link" aria-hidden="true"><span>→</span></span></a
+    >
+    {% endfor %}
+  </div>
 </section>
 <section
   class="home-about home-about-text wrap"
@@ -111,7 +138,18 @@ pageId: "home"
   <div class="home-about-copy">
     <h2 id="home-about-title">About Binasys</h2>
     <p>{{ company.about[0] | e }}</p>
-    <a class="text-link" href="/about">About us <span aria-hidden="true">↗</span></a>
+    {% if team | length %}
+    <ul class="team-mini">
+      {% for person in team %}
+      <li>
+        <strong>{{ person.name | e }}</strong>
+        <span>{{ person.role | e }}</span>
+        <p>{{ person.bio | e }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <a class="text-link" href="/about">About us <span aria-hidden="true">→</span></a>
   </div>
 </section>
 <section class="home-faq wrap" aria-labelledby="home-faq-title">
@@ -121,52 +159,40 @@ pageId: "home"
   </div>
   <div class="faq-list">
     <details>
-      <summary>How are projects priced?</summary>
+      <summary>How much does a project cost?</summary>
       <p>
-        The first conversation is free and without obligation. Any further work is set out in a
-        written proposal with the scope and cost agreed before it begins.
+        It depends on the scope. We start with a free conversation, then send a written proposal
+        with a clear price before you commit to anything.
       </p>
     </details>
     <details>
-      <summary>How is the project timeline agreed?</summary>
+      <summary>How long does a project take?</summary>
       <p>
-        The proposal sets out the expected timing and delivery stages. We review progress with you
-        throughout the engagement.
+        Smaller automations and websites are quicker; fuller operational systems take longer. Your
+        proposal sets out each stage and handover date up front.
       </p>
     </details>
     <details>
-      <summary>How do you handle business information?</summary>
+      <summary>Will this disrupt daily operations?</summary>
       <p>
-        We request the information required for the agreed work and keep it private. Our
+        No. We build alongside your current workflow and switch over in stages, so orders, billing
+        and stock keep moving.
+      </p>
+    </details>
+    <details>
+      <summary>Do we need an IT team?</summary>
+      <p>
+        No. We explain everything in plain English, handle the technical build, and train the staff
+        who will use it.
+      </p>
+    </details>
+    <details>
+      <summary>How do you handle business data?</summary>
+      <p>
+        We only ask for the records needed for the job and keep them confidential. Our
         <a href="/privacy">privacy notice</a> explains how personal data is handled.
       </p>
     </details>
-    <details>
-      <summary>Do we need technical experience?</summary>
-      <p>
-        No. We explain the proposed work in business terms and involve your team in the decisions
-        that affect how it will be used.
-      </p>
-    </details>
   </div>
 </section>
-<section class="contact-section contact-compact home-contact wrap">
-  <h2>Discuss your business needs.</h2>
-  <p class="contact-promise">
-    The first conversation is free and without obligation. We usually reply within one working day.
-  </p>
-  <div class="hero-actions">
-    <a class="primary" href="/contact">Contact us <span aria-hidden="true">↗</span></a
-    >{% if business.contact.whatsapp %}<a
-      class="secondary-pill"
-      href="https://wa.me/{{ business.contact.whatsapp }}"
-      target="_blank"
-      rel="noopener"
-      ><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3Z"
-        /></svg
-      >WhatsApp us <span aria-hidden="true">↗</span></a
-    >{% endif %}
-  </div>
-</section>
+{% include "partials/contact-cta.njk" %}

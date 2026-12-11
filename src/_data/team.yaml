@@ -1,2 +1,10 @@
-# Individual profiles removed from the public website at Jack’s request on 5 November 2026.
-[]
+# Co-founders, shown as a short text-only section on About us.
+- name: Jack Ker
+  role: Managing Director
+  bio: Has run four businesses and uses AI in their day-to-day operations.
+- name: Stuart Chai
+  role: Commercial Director
+  bio: Former consultant at Bain & Company, with more than six years in management consulting.
+- name: Bin Xuan Kong
+  role: Technology Director
+  bio: Data scientist with experience in programming, AI and cybersecurity.

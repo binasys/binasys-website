@@ -1,0 +1,66 @@
+# Example projects: illustrations of work Binasys can do, based on the company introduction deck.
+# NOT real client work. Never add figures, percentages, client names or claimed results here.
+# Real, approved client work goes in caseStudies.yaml instead.
+# industry must match an id in industries.yaml; home: true shows the example on the homepage
+# (those need a short summary).
+- id: quotations
+  industry: manufacturing
+  home: true
+  title: Faster quotations for an electronics manufacturer
+  summary: Read quotation requests, match part codes to the ERP system and suggest prices for the sales team to approve.
+  problem: Quotation requests arrive as spreadsheets with hundreds of parts in different formats. The sales team matches each part code and checks costs in the ERP system by hand, so quotes take days and prices vary between similar orders.
+  build:
+    - A tool that reads each request, matches part codes and pulls costs from the ERP system.
+    - Suggested selling prices based on cost, volume and customer history, for the sales team to approve.
+  aims:
+    - Less time preparing each quotation
+    - Faster replies to customers
+    - More consistent pricing
+- id: multichannel
+  industry: retail
+  home: true
+  title: One order queue for a beauty retailer
+  summary: Bring orders from the website, marketplaces and stores into one queue, and flag stock differences between channels.
+  problem: Orders from the website, marketplaces and stores are handled separately, so warehouse staff repeat work. Stock figures drift apart between channels, and orders are cancelled when an item turns out to be unavailable.
+  build:
+    - One queue for orders from every channel, with pick lists, packing slips and shipping labels.
+    - A daily comparison of stock across stores, marketplaces and the warehouse that flags differences.
+  aims:
+    - Less time processing online orders
+    - Fewer cancellations caused by stock errors
+    - One reliable view of stock
+- id: ingredients
+  industry: food
+  home: true
+  title: Kitchen preparation for a restaurant chain
+  summary: Forecast daily sales by outlet and turn them into preparation quantities and ingredient orders.
+  problem: Each outlet's kitchen estimates daily preparation and ingredient orders from experience. Quiet days end with food thrown away, and busy days run short.
+  build:
+    - A daily sales forecast for each menu item and outlet, with suggested preparation quantities.
+    - Ingredient orders worked out from the forecast, recipes, current stock and supplier lead times, for managers to approve.
+  aims:
+    - Less food waste
+    - Fewer ingredient shortages
+    - Less time spent planning orders
+- id: clinic-queue
+  industry: healthcare
+  title: Booking and queues for a group of clinics
+  problem: Patients book by phone or walk in. Reception staff spend much of the day answering availability questions, and patients arrive together with no idea how long they will wait.
+  build:
+    - Online booking showing each doctor's availability across the clinics.
+    - A virtual queue that estimates waiting time, with digital check-in on arrival.
+  aims:
+    - Fewer booking calls for reception
+    - Shorter waits in the clinic
+    - Less time on routine check-in
+- id: contract-review
+  industry: legal
+  title: Contract review for an in-house legal team
+  problem: Lawyers check routine contracts against company policy by hand, which slows replies to the business. Older contracts sit in different folders, so renewal dates and obligations are easy to miss.
+  build:
+    - A first-pass review that compares incoming contracts with your standard terms and flags differences for a lawyer.
+    - A register of key obligations, renewal dates and termination terms from existing contracts, with reminders.
+  aims:
+    - Less time on first-pass reviews
+    - Faster answers to the business
+    - Earlier notice of renewal dates

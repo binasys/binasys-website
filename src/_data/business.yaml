@@ -1,8 +1,8 @@
 # Public company facts. Source: binasys-company-context skill (reference/company.md).
 # Never add client names, prices or internal metrics here.
 name: Binasys
-tagline: "Business consulting for Malaysian SMEs."
-website: https://www.binasys.com.my
+tagline: "Business, better."
+website: https://binasys.com.my
 office: Kuala Lumpur, Malaysia
 # Registered company details from SSM. Shown in the footer and legal pages once filled in.
 # Leave as null to hide. Example: legalName: "Binasys Sdn. Bhd."

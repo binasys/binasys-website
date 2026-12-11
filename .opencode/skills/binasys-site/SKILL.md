@@ -9,15 +9,17 @@ A plain static HTML/CSS/JS site. Eleventy runs **only at build time** to wrap ea
 layout. Visitors get static files from `dist/`. Never add a runtime framework, server code, bundler
 or client-side router.
 
-## Current approved site structure (5 November 2026)
+## Current approved site structure (updated 11 December 2026)
 
 Jack's approved structure and copy supersede historical navigation, service and profile examples below:
 About us, Services, Industries, Our approach, with a separate Contact us action. About us covers
-company and values, without founder profiles or photos. Services are AI & automation, Strategy &
-business consulting, and Marketing & growth (strategy and execution, including campaigns and websites).
-Analytics supports these services. Industry applications are examples; case studies require approved
-client facts. `company.yaml`, `steps.yaml`, `services.yaml`, `industries.yaml` and `caseStudies.yaml`
-are the current content sources. Public `team.yaml` and `proof.yaml` are intentionally empty.
+company, values and a short text-only team section (`team.yaml`; never photos). Services are AI &
+automation, Strategy & business consulting, and Marketing & growth (strategy and execution, including
+campaigns and websites). Industries has 5 tabs (manufacturing, retail, food, healthcare, legal).
+`examples.yaml` holds illustrative example projects (not real client work: never add figures or
+claim results). Real case studies require approved client facts (`caseStudies.yaml`). Content sources:
+`company.yaml`, `steps.yaml`, `services.yaml`, `industries.yaml`, `examples.yaml`, `team.yaml`,
+`caseStudies.yaml`. `proof.yaml` is intentionally empty. No tool/vendor logos.
 
 The live domain is `https://binasys.com.my/`; the source now uses root-relative extensionless links
 such as `/services`. Preserve this established deployment configuration and content-hashed asset URLs.
@@ -132,7 +134,7 @@ Follow `binasys-company-context` (`reference/style-guide.md`). In short:
 
 - British English, short sentences, active voice, plain words. Lead with the point.
 - Headings in sentence case. Numbered items use two digits: 01, 02, 03.
-- Name is always "Binasys" (never "BINASYS", "BinaSys"). Tagline exactly "Building Tomorrow, Starting Today."
+- Name is always "Binasys" (never "BINASYS", "BinaSys"). Tagline exactly "Business, better."
 - No buzzwords (leverage, synergy, cutting-edge, revolutionary). Talk about the client's business;
   say "We use AI to <specific task>", not "AI-powered".
 - Services map to the three workstreams: 01 Strategy, 02 Analytics, 03 Implementation.

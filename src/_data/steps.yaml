@@ -1,9 +1,13 @@
 # Engagement stages, shown in full on Our approach.
-- title: Business review
-  text: We discuss your objectives and review the relevant operations, information and existing systems. This establishes what the project needs to address.
-- title: Scope and proposal
-  text: We set out the recommended work, deliverables, responsibilities, timing and cost in a written proposal. Work begins once the scope is agreed.
-- title: Implementation
-  text: We develop and test the agreed work with your team, then support its introduction into day-to-day operations.
-- title: Review and follow-up
-  text: We review the work against the agreed objectives and confirm any handover, support or further work required.
+- title: Understand
+  label: Free consultation
+  text: "We sit down with you to see how the business runs today: where time is lost, where numbers are unclear, and what systems you already use."
+- title: Propose
+  label: Written proposal
+  text: We recommend where to start and put the scope, timeline, data needed, ownership and cost in writing.
+- title: Build
+  label: Implementation
+  text: We build the fix, connect it to your existing tools, and test it alongside your current workflow before switching over.
+- title: Operate
+  label: Ongoing support
+  text: We train your team, watch how it performs in daily use, and maintain it after launch.
