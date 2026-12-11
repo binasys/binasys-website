@@ -1,12 +1,12 @@
-# Public company copy approved by Jack on 5 November 2026.
-# Keep personal profiles and confidential client details out of this file.
+# Public company copy.
+# Keep confidential client details out of this file. Team members are in team.yaml (text only).
 about:
-  - Binasys is a business consulting firm based in Kuala Lumpur. We work with Malaysian SMEs on business strategy, technology and marketing.
-  - We support clients from the initial business review through to implementation. The scope, responsibilities and cost are agreed before work begins, with progress reviewed throughout the engagement.
+  - Binasys is a Kuala Lumpur consulting firm helping Malaysian SMEs with AI and automation, business strategy and marketing.
+  - We are three partners with backgrounds in management consulting, data science and running SMEs ourselves. We put scope, ownership and cost in writing before we start, and stay hands-on until the fix works in daily operations.
 values:
-  - title: Commercial focus
-    text: We assess recommendations against their value to the business and the investment required.
-  - title: Accountability
-    text: We agree responsibilities and deliverables, and keep clients informed as the work progresses.
-  - title: Collaboration
-    text: We involve the people who will use and manage the changes.
+  - title: Only build what pays back
+    text: If a simpler fix or a spreadsheet solves the problem, we will tell you — not sell you software you do not need.
+  - title: No hand-offs
+    text: The partners you meet in week one are the ones scoping, building and supporting the work.
+  - title: Built around your staff
+    text: A tool your team avoids is a wasted project. We design around how people actually work on the ground.

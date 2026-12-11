@@ -1,6 +1,6 @@
 ---
 title: "Our approach | Binasys"
-description: "How Binasys works with clients: business review, scope and proposal, implementation, and follow-up."
+description: "How Binasys works with clients in four steps: understand, propose, build and operate. The first consultation is free."
 pageId: "approach"
 ---
 
@@ -8,10 +8,7 @@ pageId: "approach"
   <a class="back-home" href="/"><span aria-hidden="true">←</span> Home</a>
   <p class="eyebrow">OUR APPROACH</p>
   <h1 id="approach-title">How we work with clients</h1>
-  <p>
-    Each engagement follows an agreed scope, with defined responsibilities and regular progress
-    reviews.
-  </p>
+  <p>From the first conversation to handover and support, the same partners stay on the job.</p>
 </section>
 <section class="engagement-section wrap" aria-label="Engagement stages">
   <ol class="steps">
@@ -19,6 +16,7 @@ pageId: "approach"
     <li class="reveal">
       <span>{{ loop.index | pad2 }}</span>
       <div>
+        <p class="step-label">{{ step.label | e }}</p>
         <h2>{{ step.title | e }}</h2>
         <p>{{ step.text | e }}</p>
       </div>
@@ -26,11 +24,8 @@ pageId: "approach"
     {% endfor %}
   </ol>
   <p class="steps-note">
-    The first conversation is free and without obligation. Any further work is set out in a written
-    proposal.
+    The first consultation is free and without obligation. Nothing is built until you have agreed
+    the written proposal.
   </p>
 </section>
-<section class="contact-section contact-compact wrap">
-  <h2>Discuss your business needs.</h2>
-  <a class="primary" href="/contact">Contact us <span aria-hidden="true">↗</span></a>
-</section>
+{% include "partials/contact-cta.njk" %}

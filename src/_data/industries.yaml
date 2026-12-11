@@ -1,37 +1,53 @@
-# Example project scopes, not claims of completed client work. Preserve published IDs.
+# Example applications by industry.
+# These are examples of work we can do, not claims of completed client work. Preserve published IDs;
+# the former "distribution" tab now redirects to "manufacturing" (see app.js).
 - id: manufacturing
-  tab: Manufacturing
+  tab: Manufacturing & distribution
   icon: factory
-  headline: Production and operations
-  intro: Business planning and technology for the work from order to delivery.
+  headline: From order to delivery
+  intro: For manufacturers, wholesalers and distributors.
   helps:
-    - Review production planning and management reporting.
-    - Turn customer orders into job sheets and organise quality records.
-    - Plan material purchases and maintenance schedules.
-- id: distribution
-  tab: Distribution & wholesale
-  icon: boxes
-  headline: Sales, stock and fulfilment
-  intro: Improve the flow between customer demand, purchasing and delivery.
-  helps:
-    - Review sales performance, stock availability and purchasing.
-    - Prepare quotations and orders with fewer repeated entries.
-    - Match payments to invoices and support follow-up on overdue accounts.
+    - Turn WhatsApp and email orders into quotations, with product codes matched to your system.
+    - Suggest prices from cost, volume and customer history, for your sales team to approve.
+    - Remind sales staff when a customer is likely to reorder.
+    - Plan production and stock purchases from forecasts and confirmed orders.
 - id: retail
   tab: Retail & e-commerce
   icon: shop
-  headline: Retail and online growth
-  intro: Bring marketing and store operations into the same business plan.
+  headline: Orders, stock and listings
+  intro: For shops, chains and online sellers.
   helps:
-    - Develop store websites and marketing campaigns.
-    - Review product performance and plan stock replenishment.
-    - Connect order, stock and payment records.
+    - Bring orders from every sales channel into one queue, with pick lists and shipping labels.
+    - Compare stock across stores, marketplaces and the warehouse, and flag differences.
+    - Write product listings for each marketplace from one master record.
+    - Match platform payouts, fees and refunds to your bank and accounts.
+- id: food
+  tab: Food & beverage
+  icon: food
+  headline: Less waste, fewer stock-outs
+  intro: For food producers, distributors, restaurants and cafes.
+  helps:
+    - Forecast daily demand so the kitchen prepares the right amount.
+    - Turn forecasts into ingredient orders, for managers to approve.
+    - Plan staff rosters around expected customer traffic.
+    - Find the bundles and menu items that make the most profit.
+- id: healthcare
+  tab: Healthcare
+  icon: healthcare
+  headline: Shorter queues, faster claims
+  intro: For clinics and clinic groups.
+  helps:
+    - Let patients see doctor availability and book online.
+    - Show patients their place in the queue and expected waiting time.
+    - Prepare panel claims and e-invoices, and flag missing details before submission.
+    - Track medicine stock and expiry dates across locations.
 - id: legal
   tab: Professional services
   icon: document
-  headline: Client service and administration
-  intro: Support client-facing teams with more consistent information and workflows.
+  headline: Less time on routine documents
+  intro: For law firms, in-house legal teams, accountants and auditors.
   helps:
-    - Organise client onboarding and appointment workflows.
-    - Find key terms and dates in documents for your team to review.
-    - Develop service websites and review enquiry performance.
+    - Check contracts against your standard terms and flag differences for a lawyer to review.
+    - Pull key clauses, renewal dates and obligations out of large sets of contracts.
+    - Find relevant case law and draft summaries with citations for checking.
+    - Build closing checklists and track outstanding actions on a deal.

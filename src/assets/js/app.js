@@ -52,6 +52,10 @@
       "industries.html": "industries",
       about: "about",
       "about.html": "about",
+      approach: "approach",
+      "approach.html": "approach",
+      contact: "contact",
+      "contact.html": "contact",
       "index.html": "home",
       "preview.html": "home",
       "": "home",
@@ -144,7 +148,7 @@
     );
     document
       .querySelectorAll(
-        ".brands-section,.section-top,.summary-card,.home-work,.home-about,.help-card,.work-card,.founder-card,.steps li,.contact-section > *",
+        ".section-top,.summary-card,.home-about,.help-card,.steps li,.contact-section > *",
       )
       .forEach((el) => observer.observe(el));
   }
@@ -287,6 +291,16 @@
     indicator.style.height = `${tab.offsetHeight}px`;
     indicator.style.transform = `translate(${tab.offsetLeft}px,${tab.offsetTop}px)`;
   }
+  // Mobile: the tab row scrolls sideways; keep the selected tab in view without moving the page.
+  function revealTab({ motion = true } = {}) {
+    const list = $(".industry-tabs");
+    const tab = tabs.find((item) => item.dataset.industry === activeIndustry);
+    if (!list || !tab || list.scrollWidth <= list.clientWidth) return;
+    list.scrollTo({
+      left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2,
+      behavior: motion && canAnimate() ? "smooth" : "auto",
+    });
+  }
   function settlePanels() {
     panelToken++;
     cancel(panelAnimations);
@@ -325,6 +339,7 @@
       else panel.setAttribute("aria-hidden", "true");
     });
     placeIndicator();
+    revealTab({ motion });
     if (!motion || !canAnimate() || old === next) return;
     const nextHeight = next.getBoundingClientRect().height;
     viewport.style.height = `${oldHeight}px`;
@@ -382,9 +397,17 @@
       { once: true },
     );
   }
-  // Deep links: industries.html#retail (or #panel-retail) opens that tab.
+  // Deep links: /industries#retail (or #panel-retail) opens that tab.
+  // "distribution" was merged into "manufacturing" in December 2026; keep old links working.
+  const industryAliases = { distribution: "manufacturing" };
   const industryFromHash = () => {
-    const id = decodeURIComponent(location.hash.slice(1)).replace(/^panel-/, "");
+    let id;
+    try {
+      id = decodeURIComponent(location.hash.slice(1)).replace(/^panel-/, "");
+    } catch {
+      return null;
+    }
+    id = industryAliases[id] || id;
     return tabs.some((tab) => tab.dataset.industry === id) ? id : null;
   };
   const rememberIndustry = (id) => history.replaceState(null, "", `#${id}`);
@@ -429,76 +452,8 @@
       new ResizeObserver(placeIndicator).observe($(".industry-tabs"));
   }
 
-  const disclosures = new Map();
-  function settleDisclosure(details) {
-    const state = disclosures.get(details);
-    if (!state) return;
-    cancel(state.animations);
-    details.open = state.target;
-    details.style.removeProperty("height");
-    details.style.removeProperty("overflow");
-    details.removeAttribute("data-expanded");
-    disclosures.delete(details);
-  }
-  function toggleDisclosure(details) {
-    if (viewport?.classList.contains("is-changing")) settlePanels();
-    const oldState = disclosures.get(details);
-    const target = !(oldState ? oldState.target : details.open);
-    const start = details.getBoundingClientRect().height;
-    const content = details.querySelector(".example-content");
-    const opacity = details.open ? parseFloat(getComputedStyle(content).opacity) : 0;
-    if (oldState) {
-      cancel(oldState.animations);
-      disclosures.delete(details);
-    }
-    details.style.removeProperty("height");
-    details.style.removeProperty("overflow");
-    if (!canAnimate()) {
-      details.open = target;
-      details.removeAttribute("data-expanded");
-      return;
-    }
-    details.open = true;
-    details.dataset.expanded = String(target);
-    const end = target ? details.offsetHeight : details.querySelector("summary").offsetHeight;
-    const state = { target, animations: [] };
-    disclosures.set(details, state);
-    details.style.height = `${start}px`;
-    details.style.overflow = "clip";
-    const resize = animate(details, [{ height: `${start}px` }, { height: `${end}px` }], {
-      duration: 480,
-      fill: "forwards",
-    });
-    state.animations.push(
-      resize,
-      animate(
-        content,
-        [
-          { opacity, transform: target ? "translateY(-5px)" : "none" },
-          { opacity: target ? 1 : 0, transform: target ? "none" : "translateY(-4px)" },
-        ],
-        { duration: target ? 430 : 220, fill: "forwards" },
-      ),
-    );
-    resize?.addEventListener(
-      "finish",
-      () => {
-        if (disclosures.get(details) === state) settleDisclosure(details);
-      },
-      { once: true },
-    );
-  }
-  document.querySelectorAll(".example").forEach((details) =>
-    details.querySelector("summary").addEventListener("click", (event) => {
-      event.preventDefault();
-      toggleDisclosure(details);
-    }),
-  );
-  const settleDisclosures = () => [...disclosures.keys()].forEach(settleDisclosure);
-  settlers.add(settleDisclosures);
   addEventListener("resize", () => {
     resetDepth();
-    settleDisclosures();
     settlePanels();
     placeIndicator();
   });
@@ -570,169 +525,8 @@
     if (event.key === "Escape" && menuOpen) setMenu(false, { restoreFocus: true });
   });
 
-  // Optional service details on the services page; regular page links remain native.
-  // Service details come from src/_data/services.yaml via the #service-data block.
-  let services = {};
-  try {
-    services = JSON.parse($("#service-data")?.textContent || "{}");
-  } catch {
-    services = {};
-  }
-  const serviceDialog = $("#service-dialog");
-  if (serviceDialog) {
-    let serviceOpener = null,
-      serviceId = null,
-      serviceAnimation = null,
-      serviceContentAnimation = null,
-      serviceClosing = false,
-      serviceCloseRequested = false;
-    let afterServiceClose = null;
-    const serviceFromURL = () => {
-      const id = location.hash.startsWith("#service-") ? location.hash.slice(9) : null;
-      return id === "clarity" ? "work" : id;
-    };
-    function fillService(id) {
-      const data = services[id];
-      if (!data) return;
-      serviceId = id;
-      $("#service-category").textContent = data.category;
-      $("#service-title").textContent = data.title;
-      $("#service-intro").textContent = data.intro;
-      $("#service-offers").replaceChildren(
-        ...data.offers.map((text) => {
-          const li = document.createElement("li");
-          li.textContent = text;
-          return li;
-        }),
-      );
-      const art = $(`.help-card[data-kind="${id}"] .service-art`);
-      $("#service-art-slot").replaceChildren(...(art ? [art.cloneNode(true)] : []));
-      serviceDialog
-        .querySelectorAll("[data-service]")
-        .forEach((button) =>
-          button.setAttribute("aria-current", String(button.dataset.service === id)),
-        );
-      serviceDialog.scrollTop = 0;
-    }
-    function finishServiceClose() {
-      serviceAnimation?.cancel();
-      serviceContentAnimation?.cancel();
-      serviceClosing = false;
-      serviceCloseRequested = false;
-      serviceDialog.classList.remove("is-closing");
-      serviceDialog.inert = false;
-      if (serviceDialog.open) serviceDialog.close();
-      serviceOpener?.focus({ preventScroll: true });
-      const done = afterServiceClose;
-      afterServiceClose = null;
-      done?.();
-    }
-    function hideService() {
-      if (!serviceDialog.open) {
-        const done = afterServiceClose;
-        afterServiceClose = null;
-        done?.();
-        return;
-      }
-      serviceAnimation?.cancel();
-      serviceContentAnimation?.cancel();
-      serviceClosing = true;
-      serviceDialog.inert = true;
-      if (!canAnimate()) {
-        finishServiceClose();
-        return;
-      }
-      serviceDialog.classList.add("is-closing");
-      serviceAnimation = animate(
-        serviceDialog,
-        [
-          { opacity: 1, transform: "none" },
-          { opacity: 0, transform: "translateY(14px) scale(.985)" },
-        ],
-        { duration: 220 },
-      );
-      serviceAnimation?.addEventListener("finish", finishServiceClose, { once: true });
-    }
-    function showService(id) {
-      if (!services[id]) return;
-      const wasClosing = serviceClosing;
-      afterServiceClose = null;
-      serviceCloseRequested = false;
-      serviceAnimation?.cancel();
-      serviceContentAnimation?.cancel();
-      serviceClosing = false;
-      serviceDialog.inert = false;
-      serviceDialog.classList.remove("is-closing");
-      const wasOpen = serviceDialog.open;
-      fillService(id);
-      serviceOpener ||= $(`.service-trigger[data-service="${id}"]`);
-      if (!wasOpen) {
-        serviceDialog.showModal();
-        $("#service-close").focus({ preventScroll: true });
-        serviceAnimation = animate(
-          serviceDialog,
-          [
-            { opacity: 0, transform: "translateY(28px) scale(.965)" },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration: 560 },
-        );
-      } else {
-        serviceContentAnimation = animate(
-          $(".service-detail-layout"),
-          [
-            { opacity: 0, transform: "translateX(12px)" },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration: 430 },
-        );
-        if (wasClosing) $("#service-close").focus({ preventScroll: true });
-      }
-    }
-    function syncServiceRoute() {
-      const id = serviceFromURL();
-      if (services[id]) showService(id);
-      else hideService();
-    }
-    function requestServiceClose() {
-      if (serviceClosing || serviceCloseRequested) return;
-      serviceCloseRequested = true;
-      if (history.state?.fcServiceEntry) history.back();
-      else {
-        history.replaceState(null, "", `#${serviceId || "help"}`);
-        hideService();
-      }
-    }
-    document.querySelectorAll(".service-trigger").forEach((link) =>
-      link.addEventListener("click", (event) => {
-        if (!isPlainClick(event) || link.target || link.hasAttribute("download")) return;
-        event.preventDefault();
-        serviceOpener = link;
-        history.pushState({ fcServiceEntry: true }, "", `#service-${link.dataset.service}`);
-        showService(link.dataset.service);
-      }),
-    );
-    serviceDialog.querySelectorAll("[data-service]").forEach((button) =>
-      button.addEventListener("click", () => {
-        if (serviceId === button.dataset.service) return;
-        history.replaceState(history.state, "", `#service-${button.dataset.service}`);
-        showService(button.dataset.service);
-      }),
-    );
-    $("#service-close").addEventListener("click", requestServiceClose);
-    serviceDialog.addEventListener("cancel", (event) => {
-      event.preventDefault();
-      requestServiceClose();
-    });
-    settlers.add(() => {
-      if (serviceClosing) finishServiceClose();
-    });
-    addEventListener("popstate", syncServiceRoute);
-    if (services[serviceFromURL()]) showService(serviceFromURL());
-  }
-
   // Only same-document anchors receive scroll/focus polish; page changes stay native.
-  document.querySelectorAll("a[href]:not(.service-trigger)").forEach((link) =>
+  document.querySelectorAll("a[href]").forEach((link) =>
     link.addEventListener("click", (event) => {
       if (
         !isPlainClick(event) ||

@@ -1,40 +1,38 @@
-# Public services approved on 5 November 2026. Keep published IDs stable.
-# work and sales retain existing bookmarks; the former clarity service maps to work (analytics).
+# Public services.
+# Keep published IDs stable (work and sales retain existing bookmarks;
+# the former clarity service maps to work).
 - id: work
   name: AI & automation
   headline: AI & automation
-  text: We design and implement automations that reduce manual processing and connect existing systems.
-  intro: We design and implement automations that reduce manual processing and connect existing systems. Projects can include document workflows, reporting and internal business tools.
+  text: We sit with your team, spot the manual work eating up their week, and build practical tools connected to the systems you already use.
   offers:
-    - Review the workflow and identify where automation can support it.
-    - Develop document workflows, recurring reports and internal tools.
-    - Connect existing systems and test the automation with your team.
+    - Turn WhatsApp and email orders into quotations and purchase orders.
+    - Forecast demand and recommend when and how much stock to order.
+    - Match payments to invoices and bank records, and draft follow-ups.
   home:
     title: AI & automation
-    text: We design and implement automations that reduce manual processing and connect existing systems.
+    text: Cut repetitive admin across orders, stock and accounts with tools built for your workflow.
 
 - id: sales
   name: Strategy & business consulting
   headline: Strategy & business consulting
-  text: We review business performance and operations, helping owners establish priorities and develop a plan for implementation.
-  intro: We review business performance and operations, helping owners establish priorities and develop a plan for implementation.
+  text: We dig into your sales, cost and operations records to find where money and time are leaking, then work alongside your managers to fix it.
   offers:
-    - Review business performance, operations and available information.
-    - Assess priorities and the resources required to address them.
-    - Develop an implementation plan with agreed responsibilities.
+    - Review performance and compare it with practice in your industry.
+    - Agree priorities and a written action plan.
+    - Work alongside your team until the new habits stick.
   home:
     title: Strategy & business consulting
-    text: We review business performance and operations, helping owners establish priorities and develop a plan for implementation.
+    text: Use your own numbers to find what is holding profit back, then fix it with your team.
 
 - id: marketing
   name: Marketing & growth
   headline: Marketing & growth
-  text: We develop marketing strategies and deliver campaigns and websites. Performance is assessed against agreed business objectives.
-  intro: We develop marketing strategies and deliver campaigns and websites. Performance is assessed against agreed business objectives.
+  text: One team for the plan and the execution — positioning, campaigns, creative work and websites built to bring in real enquiries.
   offers:
-    - Define the marketing strategy, audience and campaign objectives.
-    - Develop websites and implement marketing campaigns.
-    - Review performance against the agreed business objectives.
+    - Plan the marketing and set up the campaigns.
+    - Produce the creative work and build the website.
+    - Improve how often AI search tools such as ChatGPT and Gemini recommend you.
   home:
     title: Marketing & growth
-    text: We develop marketing strategies and deliver campaigns and websites. Performance is assessed against agreed business objectives.
+    text: Strategy, campaigns, creative work and websites built to bring in enquiries.

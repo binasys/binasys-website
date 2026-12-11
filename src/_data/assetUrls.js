@@ -14,7 +14,7 @@ export default function () {
     Object.entries(files).map(([key, path]) => {
       const contents = readFileSync(new URL(`../${path}`, import.meta.url));
       const version = createHash("sha256").update(contents).digest("hex").slice(0, 12);
-      return [key, `${path}?v=${version}`];
+      return [key, `/${path}?v=${version}`];
     }),
   );
 }

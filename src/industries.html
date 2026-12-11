@@ -1,6 +1,6 @@
 ---
 title: "Industries | Binasys"
-description: "Example applications of Binasys consulting, automation and marketing services in manufacturing, distribution, retail and professional services."
+description: "Examples of what Binasys builds and fixes for manufacturers, distributors, retailers, food and beverage businesses, clinics and professional firms."
 pageId: "industries"
 ---
 
@@ -11,8 +11,8 @@ pageId: "industries"
       <p class="eyebrow">INDUSTRIES</p>
       <h1 id="industry-title">Industry applications</h1>
       <p>
-        Explore example applications of our consulting, technology and marketing services. Each
-        project is scoped around the business and its requirements.
+        Here’s what our work looks like across five industries. These are sample setups — we scope
+        every project to how your business actually runs.
       </p>
     </div>
     {% from "macros.njk" import lines %}
@@ -41,25 +41,54 @@ pageId: "industries"
           <span class="industry-icon" aria-hidden="true"
             >{% include "icons/" + (item.icon or "document") + ".njk" ignore missing %}</span
           >
-          <h3>{{ lines(item.headline) }}</h3>
+          <h2>{{ lines(item.headline) }}</h2>
           {% if item.intro | length %}
           <p>{{ lines(item.intro) }}</p>
           {% endif %}
         </div>
         <div class="industry-offer">
-          <h4>Example applications</h4>
+          <h3>Example applications</h3>
           <ul>
             {% for help in item.helps %}
             <li>{{ help | e }}</li>
             {% endfor %}
           </ul>
         </div>
+        {% for ex in examples %}{% if ex.industry == item.id %}
+        <div class="industry-example" id="example-{{ ex.id }}">
+          <p class="example-kicker">Example project</p>
+          <h3>{{ ex.title | e }}</h3>
+          <div class="example-grid">
+            <div>
+              <h4>The problem</h4>
+              <p>{{ ex.problem | e }}</p>
+            </div>
+            <div>
+              <h4>What we would build</h4>
+              <ul>
+                {% for b in ex.build %}
+                <li>{{ b | e }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+            <div>
+              <h4>What changes</h4>
+              <ul>
+                {% for a in ex.aims %}
+                <li>{{ a | e }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+        {% endif %}{% endfor %}
       </article>
       {% endfor %}
     </div>
     <p class="other-business">
-      For requirements in another industry,
-      <a class="inline-contact" href="/contact">contact us <span aria-hidden="true">↗</span></a
+      Not listed here? We work with other industries too.
+      <a class="inline-contact" href="/contact"
+        >Tell us about your business <span aria-hidden="true">→</span></a
       >.
     </p>
   </div>
@@ -83,8 +112,4 @@ pageId: "industries"
     {% endfor %}
   </div>
 </section>
-{% endif %}
-<section class="contact-section contact-compact wrap">
-  <h2>Discuss your business needs.</h2>
-  <a class="primary" href="/contact">Contact us <span aria-hidden="true">↗</span></a>
-</section>
+{% endif %} {% include "partials/contact-cta.njk" %}
