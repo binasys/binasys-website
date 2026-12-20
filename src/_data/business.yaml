@@ -13,7 +13,7 @@ registrationNumber: "202601043178 (1705273-D)"
 linkedin: null
 # Shown on contact.html under the enquiry form. Set to null to hide.
 contact:
-  email: mgmt@binasys.com.my
+  email: info@binasys.com.my
   phone: "+60 12-562 6929"
   # WhatsApp number in international format, digits only (used for the wa.me link). null hides it.
   whatsapp: "60125626929"
